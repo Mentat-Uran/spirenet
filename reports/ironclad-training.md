@@ -100,3 +100,7 @@ At 03:22:49, A7 was at 0/1087 completed games with 16 final-boss appearances and
 - A9 first clean win: 03:57:19, floor 48, on the 5,950th clean completion. No search.
 - Training promoted to ordinary A10 using the same model and optimizer. It will stay on ordinary A10, including after a first win.
 - Started the separate fixed 64-seed ordinary A10 baseline with frozen EMA weights and greedy no-search play. This uses CPU and does not change training.
+
+### Ordinary A10 fixed-panel baseline, v3215
+
+Ironclad, frozen EMA, greedy single-pass decisions, no search. Fixed independent 64-seed panel: **0/64 wins**, **18.40625 mean floor**, **0 faulted games**. The same panel will be reused for progress checks; this is a baseline, not a promotion gate.
