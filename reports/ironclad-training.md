@@ -72,3 +72,7 @@
 - 02:24 复查确认主训练只采样 A4，已完局 40、暂 0 胜，无运行错误，累计 993,002 样本、903 次更新。以上记录的是训练首胜，不是各阶独立胜率。
 - 另按同一种子重打 A0 首胜局：用首胜后存档（第 559 次更新）、EMA 贪心、无搜索无回退，在第 33 层正常战败。原局边训练边采样，重打不是复现原决策，也不纳入独立基准。
 
+### Ordinary A10 training cap
+
+- The live curriculum stops increasing difficulty at ordinary A10. Its first clean win is archived, then training resumes at ordinary A10 from the same checkpoint. No automatic Dread transition. Search stays isolated from training and qualification.
+- Matched A4 checkpoint, 70-second trials after warm-up: 8 concurrent games sustained 178.97 decisions/s (180.24 learner samples/s, 2560 MiB peak); 12 sustained 229.03 decisions/s (243.90 learner samples/s, 2584 MiB peak). The live run was resumed at 12 concurrent games from its original checkpoint. These figures measure throughput, not policy strength.
