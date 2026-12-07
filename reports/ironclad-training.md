@@ -104,3 +104,14 @@ At 03:22:49, A7 was at 0/1087 completed games with 16 final-boss appearances and
 ### Ordinary A10 fixed-panel baseline, v3215
 
 Ironclad, frozen EMA, greedy single-pass decisions, no search. Fixed independent 64-seed panel: **0/64 wins**, **18.40625 mean floor**, **0 faulted games**. The same panel will be reused for progress checks; this is a baseline, not a promotion gate.
+
+### A10 PPO epoch ablation
+
+To investigate an early A10 plateau, two isolated arms continued from the same checkpoint and optimizer, on the same setup except for PPO epochs per batch. Each used roughly 200,000 new decision samples, with no search or teacher. Evaluation reused the same fixed 64 A10 seeds with greedy EMA inference; both arms logged zero faults.
+
+| Epochs per batch | New samples | Seconds to 200k | Evaluation wins | Mean floor |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 200,522 | 687.2 | 0/64 | 18.73 |
+| 2 | 200,007 | 692.5 | 0/64 | 18.39 |
+
+No clear improvement from two epochs in this short test. Main training stayed on one epoch throughout and did not inherit either arm's weights.
