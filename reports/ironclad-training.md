@@ -88,3 +88,9 @@
 After resuming the 24-game configuration, the Ironclad earned a clean, search-free first win at A4 (03:04:13, 1/1695), A5 (03:09:08, 1/949), and A6 (03:16:59, 1/1551), local time on December 8. Each first win was archived and training continued on the next ordinary tier with the same model and optimizer. The recorded counts are from training, not a frozen-policy evaluation.
 
 At 03:22:49, A7 was at 0/1087 completed games with 16 final-boss appearances and a maximum floor of 48; the live learner had processed 1,932,456 samples in 1,744 updates. Latest end-to-end throughput was approximately 610 decisions/s. No training faults were logged.
+
+### A7 and A8 first wins (Dec 8, UTC+8)
+
+- A7: first clean win at 03:23:48, on floor 48. The stage logged 1,284 clean completions including in-flight games finished before promotion.
+- A8: first clean win at 03:35:54, on floor 48. The stage logged 2,736 clean completions including in-flight games finished before promotion.
+- Promoted to ordinary A9 with the same model and optimizer. Both wins came from the sampled Ironclad policy without search. Ordinary A10 remains the training cap.
