@@ -94,3 +94,9 @@ At 03:22:49, A7 was at 0/1087 completed games with 16 final-boss appearances and
 - A7: first clean win at 03:23:48, on floor 48. The stage logged 1,284 clean completions including in-flight games finished before promotion.
 - A8: first clean win at 03:35:54, on floor 48. The stage logged 2,736 clean completions including in-flight games finished before promotion.
 - Promoted to ordinary A9 with the same model and optimizer. Both wins came from the sampled Ironclad policy without search. Ordinary A10 remains the training cap.
+
+### A9 first win and ordinary A10 (Dec 8, UTC+8)
+
+- A9 first clean win: 03:57:19, floor 48, on the 5,950th clean completion. No search.
+- Training promoted to ordinary A10 using the same model and optimizer. It will stay on ordinary A10, including after a first win.
+- Started the separate fixed 64-seed ordinary A10 baseline with frozen EMA weights and greedy no-search play. This uses CPU and does not change training.
