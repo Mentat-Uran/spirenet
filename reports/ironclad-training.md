@@ -82,3 +82,9 @@
 - At a fixed 12 concurrent games, tested batching and inference overlap from the same frozen checkpoint: 215.86 to 401.01 decisions/s; 221.67 to 409.89 learner samples/s; median sample wait per update 4.61 to 2.21 s. The alternative used 0.85 ms batching, minimum group 4, and up to two inference batches in flight.
 - Warmed-up 12/16/20/24 concurrent-game sweep: 395.71 / 438.10 / 470.31 / 501.18 decisions/s. Longer retests measured 470.63 for 20 and 498.78 for 24. The best tested setting was 24 with 1.2 ms batching, group size 6, and two batches in flight: 585.84 decisions/s, 596.44 learner samples/s, 2762 MiB peak, 56.08 C peak GPU, and 9.57 s median of reported p90 policy lags. This is the best measured candidate, not an upper bound on the hardware.
 - Tests remained isolated. The original checkpoint and optimizer were used for the resumed A4 training; ordinary A10 is still the cap.
+
+### A4 through A6 first wins; A7 underway
+
+After resuming the 24-game configuration, the Ironclad earned a clean, search-free first win at A4 (03:04:13, 1/1695), A5 (03:09:08, 1/949), and A6 (03:16:59, 1/1551), local time on December 8. Each first win was archived and training continued on the next ordinary tier with the same model and optimizer. The recorded counts are from training, not a frozen-policy evaluation.
+
+At 03:22:49, A7 was at 0/1087 completed games with 16 final-boss appearances and a maximum floor of 48; the live learner had processed 1,932,456 samples in 1,744 updates. Latest end-to-end throughput was approximately 610 decisions/s. No training faults were logged.
