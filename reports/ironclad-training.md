@@ -76,3 +76,9 @@
 
 - The live curriculum stops increasing difficulty at ordinary A10. Its first clean win is archived, then training resumes at ordinary A10 from the same checkpoint. No automatic Dread transition. Search stays isolated from training and qualification.
 - Matched A4 checkpoint, 70-second trials after warm-up: 8 concurrent games sustained 178.97 decisions/s (180.24 learner samples/s, 2560 MiB peak); 12 sustained 229.03 decisions/s (243.90 learner samples/s, 2584 MiB peak). The live run was resumed at 12 concurrent games from its original checkpoint. These figures measure throughput, not policy strength.
+
+### A4 end-to-end throughput sweep and resume
+
+- At a fixed 12 concurrent games, tested batching and inference overlap from the same frozen checkpoint: 215.86 to 401.01 decisions/s; 221.67 to 409.89 learner samples/s; median sample wait per update 4.61 to 2.21 s. The alternative used 0.85 ms batching, minimum group 4, and up to two inference batches in flight.
+- Warmed-up 12/16/20/24 concurrent-game sweep: 395.71 / 438.10 / 470.31 / 501.18 decisions/s. Longer retests measured 470.63 for 20 and 498.78 for 24. The best tested setting was 24 with 1.2 ms batching, group size 6, and two batches in flight: 585.84 decisions/s, 596.44 learner samples/s, 2762 MiB peak, 56.08 C peak GPU, and 9.57 s median of reported p90 policy lags. This is the best measured candidate, not an upper bound on the hardware.
+- Tests remained isolated. The original checkpoint and optimizer were used for the resumed A4 training; ordinary A10 is still the cap.
