@@ -160,3 +160,15 @@ The host and panel can record wins from a strong policy at this parameter scale.
 | v51316 | 0/64 | 16.28125 | 8/64 | 0 |
 
 Same 64 paired evaluation seeds, solo Ironclad, standard A10, greedy one-pass public observations, no search. The later checkpoint ended at a lower floor on 31 seeds, higher on 6, tied on 27 (mean paired change −3.56 floors). The regression is observable independently of training rollouts; this comparison does not identify its cause. Both checkpoints were preserved and the live run was not interrupted.
+
+<!-- a10-lr-ab-v39857-200k -->
+### 普通 A10 学习率隔离对照（2026-12-09，北京时间）
+
+两组从同一 v39857 检查点及优化器状态开始，每组新增约 20 万样本、181 次 PPO 更新；在同一固定 64 种子面板，使用 EMA 贪心、单次前向、公开观测、无搜索评测。
+
+| 基础学习率 | 新增样本 | 胜场 | 平均楼层 | 过第一幕 | 过第二幕 | 故障 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.00014 | 201,057 | 0/64 | 19.19 | 16/64 | 1/64 | 0 |
+| 0.00007 | 200,814 | 0/64 | 19.61 | 20/64 | 0/64 | 0 |
+
+学习率减半的配对平均差为 +0.42 层（95% 区间约 −0.60 至 +1.44 层），7 个种子更高、3 个更低、54 个持平。相较起点的平均 19.84 层，两组都没有改善。尚无足够证据切换，主训练未中断，继续原学习率。
