@@ -150,3 +150,13 @@ The host and panel can record wins from a strong policy at this parameter scale.
 ### 普通 A10 第二胜（2026-12-08，北京时间）
 
 第 **281,192** 个有效训练对局取得第二胜，与首胜使用不同的种子。第 49 层击败第 4 个 Boss，宿主无中断；全程 329 次决策、17 场战斗获胜（含 1 个精英与 4 个 Boss），结束时策略版本为 43148。仍是无搜索训练采样结果，不代表独立评测胜率。
+
+<!-- a10-postwin-fixed64-51316 -->
+### A10 fixed-seed regression check (2026-12-09, UTC+8)
+
+| EMA checkpoint | Wins | Mean floor | Cleared Act 1 boss | Faults |
+| --- | ---: | ---: | ---: | ---: |
+| v39857 | 0/64 | 19.84375 | 16/64 | 0 |
+| v51316 | 0/64 | 16.28125 | 8/64 | 0 |
+
+Same 64 paired evaluation seeds, solo Ironclad, standard A10, greedy one-pass public observations, no search. The later checkpoint ended at a lower floor on 31 seeds, higher on 6, tied on 27 (mean paired change −3.56 floors). The regression is observable independently of training rollouts; this comparison does not identify its cause. Both checkpoints were preserved and the live run was not interrupted.
