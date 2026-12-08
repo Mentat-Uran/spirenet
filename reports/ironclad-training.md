@@ -115,3 +115,7 @@ To investigate an early A10 plateau, two isolated arms continued from the same c
 | 2 | 200,007 | 692.5 | 0/64 | 18.39 |
 
 No clear improvement from two epochs in this short test. Main training stayed on one epoch throughout and did not inherit either arm's weights.
+
+### First paired A10 search check, v13063
+
+Separate from training and the fixed 64-seed benchmark. On 32 paired ordinary A10 seeds, search off and on both yielded 0 wins. Mean floors were 18.125 and 18.781 respectively; mean runtime was 3.12 and 25.64 seconds per game. The search arm searched 522 decisions, made 3 overrides, and logged no search child aborts. Both arms use the search harness's common action rules, including its removal rule; this is not an official pure greedy evaluation. No demonstrated win-rate improvement at this checkpoint, and no search output goes into main training.
