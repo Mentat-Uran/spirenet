@@ -119,3 +119,7 @@ No clear improvement from two epochs in this short test. Main training stayed on
 ### First paired A10 search check, v13063
 
 Separate from training and the fixed 64-seed benchmark. On 32 paired ordinary A10 seeds, search off and on both yielded 0 wins. Mean floors were 18.125 and 18.781 respectively; mean runtime was 3.12 and 25.64 seconds per game. The search arm searched 522 decisions, made 3 overrides, and logged no search child aborts. Both arms use the search harness's common action rules, including its removal rule; this is not an official pure greedy evaluation. No demonstrated win-rate improvement at this checkpoint, and no search output goes into main training.
+
+### 100,000-game A10 milestone
+
+At 10:54 (Dec 8, UTC+8), ordinary A10 had **0 wins in 103,325 clean training completions**, with 229 games ending in a third-act boss room and a maximum floor of 50. Of the latest 10,000 games, 5,594 ended at an Act 1 boss and 19 reached a third-act boss. Mean floor in this window was 18.16. End-to-end throughput was about 623 decisions/s, with 18.72 million cumulative training samples and 16,917 PPO updates across all difficulties. No host errors were logged. Training remains search-free and capped at ordinary A10.
