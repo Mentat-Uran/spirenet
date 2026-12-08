@@ -123,3 +123,14 @@ Separate from training and the fixed 64-seed benchmark. On 32 paired ordinary A1
 ### 100,000-game A10 milestone
 
 At 10:54 (Dec 8, UTC+8), ordinary A10 had **0 wins in 103,325 clean training completions**, with 229 games ending in a third-act boss room and a maximum floor of 50. Of the latest 10,000 games, 5,594 ended at an Act 1 boss and 19 reached a third-act boss. Mean floor in this window was 18.16. End-to-end throughput was about 623 decisions/s, with 18.72 million cumulative training samples and 16,917 PPO updates across all difficulties. No host errors were logged. Training remains search-free and capped at ordinary A10.
+
+### Same-size upstream positive control
+
+Ran the upstream v2.0 4.2M Ironclad, v295149, and the locally trained 4.18M Ironclad, v17416, on the same 64 ordinary A10 seeds and the same Legion host. Both used greedy EMA decisions, observation flags 795, and no search. The upstream model used its published selection and free-removal interface settings; the local model used its standard unassisted settings. Results are a host and evaluation sanity check, not a controlled training-recipe comparison.
+
+| Checkpoint | Wins | Mean floor | Cleared the Act 1 boss | Faults |
+| --- | ---: | ---: | ---: | ---: |
+| Upstream v295149 | 49/64 | 46.69 | 62/64 | 0 |
+| Local v17416 | 0/64 | 18.88 | 17/64 | 0 |
+
+The host and panel can record wins from a strong policy at this parameter scale. No upstream weights or decisions entered local training.
