@@ -134,3 +134,8 @@ Ran the upstream v2.0 4.2M Ironclad, v295149, and the locally trained 4.18M Iron
 | Local v17416 | 0/64 | 18.88 | 17/64 | 0 |
 
 The host and panel can record wins from a strong policy at this parameter scale. No upstream weights or decisions entered local training.
+
+<!-- a10-first-win-191859 -->
+### 普通 A10 首胜（2026-12-08，北京时间）
+
+单人铁甲战士纯 PPO 本地随机初始化训练链，在普通 A10 的第 **191,859** 个有效对局首次通关：到达第 49 层并击败 4 个 Boss；宿主未中断。对局结束时的策略版本为 29490。此为训练采样首胜，不代表独立种子评测胜率。训练未使用求解器、教师或局中回退；记录与检查点已本地归档，后续继续普通 A10。
